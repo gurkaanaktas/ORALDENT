@@ -23,11 +23,12 @@ Bu commit tek başına sistemi canlıda etkinleştirmez. Firebase Console'da Aut
    firebase deploy --only firestore:rules,storage,functions
 
 İLK YÖNETİCİ HESABI
-1. Firebase Console > Authentication > Users bölümünden yönetici e-posta hesabını oluşturun.
-2. Kullanıcının UID değerini alın.
-3. Güvenli, yerel bir Google Cloud yetkili ortamında Firebase Admin SDK ile bu UID için custom claim role=admin atayın. Bu işlem yalnızca güvenilir yönetici tarafından yapılmalıdır. Admin yetkisini istemci tarafından atamayın.
-4. Aynı UID için Firestore users/{UID} belgesini şu alanlarla oluşturun: uid, displayName, email, role=admin, active=true.
-5. Admin hesabıyla yeniden giriş yapın.
+1. Proje kökünde npm install --prefix functions komutunu çalıştırın.
+2. Firebase Console > Authentication > Users bölümünden yönetici e-posta hesabını oluşturun.
+3. Kullanıcının UID değerini alın.
+4. Güvenilir yerel ortamda gcloud auth application-default login komutuyla Google Cloud ADC kimlik doğrulaması yapın.
+5. node scripts/set-admin.js UID "Yönetici Adı" "yonetici@ornek.com" komutunu çalıştırın. Script yönetici rolünü ve Firestore profilini oluşturur.
+6. Admin hesabıyla çıkış yapıp yeniden giriş yapın.
 
 ROL VE DOSYA GÜVENLİĞİ
 - Firma dosyaları Storage company-files/ yolunda tutulur.

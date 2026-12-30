@@ -1,8 +1,8 @@
 // Run only from a trusted administrator workstation after creating the first Auth user.
 // Usage: node scripts/set-admin.js <firebase-auth-uid> <display-name> <email>
-const { initializeApp, applicationDefault } = require("firebase-admin/app");
-const { getAuth } = require("firebase-admin/auth");
-const { getFirestore, FieldValue } = require("firebase-admin/firestore");
+const { initializeApp, applicationDefault } = require("../functions/node_modules/firebase-admin/app");
+const { getAuth } = require("../functions/node_modules/firebase-admin/auth");
+const { getFirestore, FieldValue } = require("../functions/node_modules/firebase-admin/firestore");
 
 const [uid, displayName, email] = process.argv.slice(2);
 if (!uid || !displayName || !email) {
